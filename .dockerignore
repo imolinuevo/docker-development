@@ -1,0 +1,5 @@
+# Exclude VCS metadata and OS noise from the image build context
+.git
+**/.git
+**/.DS_Store
+**/Thumbs.db

@@ -1,0 +1,20 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: docker-development-dev:latest
+    container_name: docker-development-dev
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    environment:
+      - TERM=xterm-256color
+      - COLORTERM=truecolor
+    # Code lives inside the container (no host volume mounted), per request.
+    # Uncomment to persist /workspace across container recreations:
+    # volumes:
+    #   - workspace:/workspace
+
+# volumes:
+#   workspace:
