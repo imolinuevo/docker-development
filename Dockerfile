@@ -52,8 +52,16 @@ RUN git clone --depth=1 https://github.com/ohmybash/oh-my-bash.git /root/.oh-my-
 # (plugin .git directories are excluded via .dockerignore)
 COPY arch/.config /root/.config
 
-# Ensure tmux plugin entrypoints are executable
-RUN chmod +x /root/.config/tmux/plugins/tpm/tpm \
+# Ensure tmux plugins are present and entrypoints are executable.
+# The config expects TPM at ~/.config/tmux/plugins/tpm/tpm and uses tokyo-night-tmux.
+RUN mkdir -p /root/.config/tmux/plugins \
+    && if [ ! -d /root/.config/tmux/plugins/tpm ]; then \
+         git clone --depth=1 https://github.com/tmux-plugins/tpm /root/.config/tmux/plugins/tpm; \
+       fi \
+    && if [ ! -d /root/.config/tmux/plugins/tokyo-night-tmux ]; then \
+         git clone --depth=1 https://github.com/janoamaral/tokyo-night-tmux /root/.config/tmux/plugins/tokyo-night-tmux; \
+       fi \
+    && chmod +x /root/.config/tmux/plugins/tpm/tpm \
     && find /root/.config/tmux/plugins -type f \( -name '*.sh' -o -name '*.tmux' -o -path '*/bin/*' \) -exec chmod +x {} +
 
 # Preinstall Neovim plugins (lazy.nvim + NvChad + plugins from lazy-lock.json)
